@@ -31,3 +31,7 @@
 ## 420: Empty Query Output Error
 
     Meaning: the inputted parameters created an SQL query that returned 0 rows.
+
+## 500: Internal Server Error
+
+    Meaning: an error, unrelated to the request, occurred in the backend code.
