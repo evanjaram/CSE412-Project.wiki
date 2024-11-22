@@ -1,6 +1,8 @@
 # Multiple Country Comparison Queries
 
-All endpoints are to be called with GET request
+**- All endpoints are to be called with GET request**
+
+**- All API endpoints return a json object**
 
 ## 1. Compare Cases By Country
     
@@ -26,9 +28,10 @@ All endpoints are to be called with GET request
             - Date form is validated by the API, and will return an error if form is incorrect.
 
     - Output:
-        - List of tuples from database of form (Date, Country, Cases).
+        - List of tuples by country from database of form {Country Name: [[Data, Total Cases],...]}
         - Example:
-            - [["2022-01-01","Canada",1961723],["2022-01-02","Canada",2188309],["2022-01-01","United States",51878860],["2022-01-02","United States",54590898]]
+            - {"Canada":[["2022-01-01",1961723],["2022-01-02",2188309]],
+               "United States":[["2022-01-01",51878860],["2022-01-02",54590898]]}
 
     - Example:
         - http://127.0.0.1:5000/api/compare-cases-by-country?countries=United%20States&countries=Canada&start=2022-01-01&end=2022-01-31
@@ -57,9 +60,10 @@ All endpoints are to be called with GET request
             - Date form is validated by the API, and will return an error if form is incorrect.
 
     - Output:
-        - List of tuples from database of form (Date, Country, Deaths).
+        - List of tuples by country from database of form {Country Name: [[Data, Total Deaths],...]}
         - Example:
-            - [["2022-01-01","Canada",1961723],["2022-01-02","Canada",2188309],["2022-01-01","United States",51878860],["2022-01-02","United States",54590898]]
+            - {"Canada":[["2022-01-01",29851],["2022-01-02",30024]],
+               "United States":[["2022-01-01",812587],["2022-01-02",821733]]}
 
     - Example:
         - http://127.0.0.1:5000/api/compare-deaths-by-country?countries=United%20States&countries=Canada&start=2022-01-01&end=2022-01-31
@@ -101,9 +105,11 @@ All endpoints are to be called with GET request
             - Date form is validated by the API, and will return an error if form is incorrect.
 
     - Output:
-        - List of tuples from database of form (Date, Country, Indicator (how the country measured testing metrics), Inputted Metric Value).
+        - List of tuples by country from database of form {Country Name: [[Date, Indicator (how the country measured testing metrics), 
+                                                            Inputted Metric Value],...]}
         - Example:
-            - [["2022-01-01","Canada","tests performed","52758293"],["2022-01-02","Canada","tests performed","52773950"],["2022-01-01","United States","tests performed","727619218"],["2022-01-02","United States","tests performed","728965883"]]
+            - {"Canada":[["2022-01-01","tests performed","52758293"],["2022-01-02","tests performed","52773950"]],
+               "United States":[["2022-01-01","tests performed","727619218"],["2022-01-02","tests performed","728965883"]]}
 
     - Example:
         - http://127.0.0.1:5000/api/compare-testing-by-country?countries=United%20States&countries=Canada&start=2022-01-01&end=2022-01-02&metric=t_cumulative_total
@@ -147,9 +153,10 @@ All endpoints are to be called with GET request
             - Date form is validated by the API, and will return an error if form is incorrect.
 
     - Output:
-        - List of tuples from database of form (Date, Country, Indicator, Inputted Indicator Value)
+        - List of tuples by country from database of form {Country Name: [[Date, Indicator, Inputted Indicator Value],...]}
         - Example:
-            - [["2022-01-01","Canada","Daily hospital occupancy","4061"],["2022-01-02","Canada","Daily hospital occupancy","4531"],["2022-01-01","United States","Daily hospital occupancy","96539"],["2022-01-02","United States","Daily hospital occupancy","102671"]]
+            - {"Canada":[["2022-01-01","Daily hospital occupancy","4061"],["2022-01-02","Daily hospital occupancy","4531"]],
+               "United States":[["2022-01-01","Daily hospital occupancy","96539"],["2022-01-02",Daily hospital occupancy","102671"]]}
 
     - Example:
         - http://127.0.0.1:5000/api/compare-hospitalizations-by-country?countries=United%20States&countries=Canada&start=2022-01-01&end=2022-01-02&indicator=Daily%20hospital%20occupancy&per_million=false
@@ -191,9 +198,10 @@ All endpoints are to be called with GET request
             - Date form is validated by the API, and will return an error if form is incorrect.
 
     - Output:
-        - List of tuples from database of form (Date, Country, Inputted Metric Value)
+        - List of tuples by country from database of form {Country Name: [[Date, Inputted Indicator Value],...]}
         - Example:
-            - [["2022-01-01","Canada",68969997],["2022-01-02","Canada",68992326],["2022-01-01","United States",521918004],["2022-01-02","United States",522418645]]
+            - {"Canada":[["2022-01-01",68969997],["2022-01-02",68992326]],
+               "United States":[["2022-01-01",521918004],["2022-01-02",522418645]]}
 
     - Example:
         - http://127.0.0.1:5000/api/compare-vaccinations-by-country?countries=United%20States&countries=Canada&start=2022-01-01&end=2022-01-02&metric=v_total_vaccinations
