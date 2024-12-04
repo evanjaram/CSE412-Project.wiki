@@ -89,7 +89,7 @@ All endpoints are to be called with GET request
                 - t_cumulative_total
                 - t_daily_change_ct
                 - t_ct_per_thousand
-                - t_daily_change_per_thousand
+                - t_daily_change_ct_per_thousand
                 - t_short_term_positive_rate
                 - t_short_term_tests_per_case
 
